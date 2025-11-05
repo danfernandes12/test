@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análise de Vendas - Perfil Veículos</title>
+    <!-- Carrega o Tailwind CSS para estilização -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carrega a biblioteca Chart.js para gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Define a fonte Inter como padrão, que é muito usada em dashboards */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Importa a fonte Inter do Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container mx-auto max-w-7xl p-4 sm:p-8">
+        
+        <!-- Cabeçalho -->
+        <header class="mb-8">
+            <h1 class="text-3xl font-bold text-indigo-700">Dashboard de Performance</h1>
+            <h2 class="text-2xl font-semibold text-gray-700">Perfil Veículos (PGP Comércio de Veículos Ltda.)</h2>
+            <p class="text-md text-gray-500">Proprietária: Juliana Carrion Goncalves</p>
+        </header>
+
+        <!-- Seção de KPIs Principais -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            
+            <!-- Card: Meta de Vendas -->
+            <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-indigo-500">
+                <h3 class="text-sm font-medium text-gray-500 uppercase tracking-wider">Meta de Vendas Ideal</h3>
+                <p class="text-4xl font-bold text-gray-900 mt-2">13</p>
+                <p class="text-sm text-gray-500">Unidades/mês (definida no Onboarding)</p>
+            </div>
+
+            <!-- Card: Média de Vendas -->
+            <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-blue-500">
+                <h3 class="text-sm font-medium text-gray-500 uppercase tracking-wider">Média de Vendas (Jan-Set)</h3>
+                <p class="text-4xl font-bold text-gray-900 mt-2">~8</p>
+                <p class="text-sm text-gray-500">Unidades/mês (Média de 7.67)</p>
+            </div>
+
+            <!-- Card: Desafio Principal -->
+            <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-amber-500">
+                <h3 class="text-sm font-medium text-gray-500 uppercase tracking-wider">Desafio Principal (Onboarding)</h3>
+                <p class="text-lg font-semibold text-gray-900 mt-2 leading-tight">Gestão Comercial</p>
+                <p class="text-sm text-gray-500">Organizar processo, medir equipe e acompanhar resultados.</p>
+            </div>
+        </section>
+
+        <!-- Seção do Gráfico de Vendas -->
+        <section class="bg-white p-6 rounded-lg shadow-md mb-8">
+            <h3 class="text-xl font-semibold mb-4 text-gray-900">Performance de Vendas Mensais (2025)</h3>
+            <div class="relative h-64 sm:h-96">
+                <!-- O gráfico será renderizado aqui -->
+                <canvas id="salesChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Seção de Análise e Estratégia -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            <!-- Coluna: Análise dos Dados -->
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h3 class="text-xl font-semibold mb-4 text-gray-900">Visão: O que os dados mostram?</h3>
+                <ul class="space-y-4">
+                    <li class="flex items-start">
+                        <svg class="h-6 w-6 text-red-500 mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6" /></svg>
+                        <div>
+                            <h4 class="font-semibold">Volatilidade Extrema</h4>
+                            <p class="text-gray-600">As vendas são muito instáveis. Houve picos excelentes em <strong>Fevereiro (15)</strong> e <strong>Maio (15)</strong>, atingindo a meta. No entanto, foram seguidos por quedas drásticas, como em <strong>Abril (3)</strong>.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="h-6 w-6 text-yellow-500 mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        <div>
+                            <h4 class="font-semibold">Média Abaixo da Meta</h4>
+                            <p class="text-gray-600">A média de <strong>~8 carros/mês</strong> (Jan-Set) está abaixo da meta ideal de <strong>13</strong> e até mesmo da média de <strong>10</strong> informada no formulário inicial.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="h-6 w-6 text-indigo-500 mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
+                        <div>
+                            <h4 class="font-semibold">Conexão com o "Desafio"</h4>
+                            <p class="text-gray-600">Essa instabilidade reflete perfeitamente o desafio principal: a falta de um processo organizado e medição de resultados. Não há previsibilidade.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Coluna: Plano de Ação Estratégico -->
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h3 class="text-xl font-semibold mb-4 text-gray-900">Estratégia: Plano de Ação</h3>
+                <p class="text-gray-600 mb-4">Baseado no desafio de "Gestão Comercial", o foco deve ser em criar <strong>consistência</strong>.</p>
+                <ul class="space-y-4">
+                    <li class="flex items-start">
+                        <svg class="h-6 w-6 text-green-500 mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
+                        <div>
+                            <h4 class="font-semibold">1. Investigar os Picos (Fev e Mai)</h4>
+                            <p class="text-gray-600">O que foi feito de diferente nesses meses? Houve um feirão? Uma campanha de tráfego mais agressiva? Um lote novo de carros? Identificar e replicar o que deu certo é o primeiro passo.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="h-6 w-6 text-green-500 mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                        <div>
+                            <h4 class="font-semibold">2. Organizar o Processo de Vendas</h4>
+                            <p class="text-gray-600">Mapear a jornada do lead (do primeiro contato ao pós-venda). Definir etapas claras no CRM (Lead > Contatado > Agendado > Proposta > Venda). Os dados de "Qtd de leads mensais" e "Investimento em tráfego" estão vazios; preenchê-los é vital.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="h-6 w-6 text-green-500 mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" /><path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" /></svg>
+                        <div>
+                            <h4 class="font-semibold">3. Medir Desempenho e Acompanhar</h4>
+                            <p class="text-gray-600">Usar este dashboard em reuniões semanais com a equipe. Focar não só no resultado (vendas), mas nos indicadores que levam a ele: <strong>Nº de Leads</strong>, <strong>Taxa de Conversão (Lead > Venda)</strong> e <strong>Vendas por Vendedor</strong>.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- Script para inicializar o Gráfico -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Dados extraídos do seu input
+            const salesLabels = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set'];
+            const salesData = [7, 15, 6, 3, 15, 5, 5, 6, 7];
+            // Meta de vendas para comparação
+            const salesGoal = Array(salesLabels.length).fill(13); 
+
+            const ctx = document.getElementById('salesChart').getContext('2d');
+            
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: salesLabels,
+                    datasets: [
+                        {
+                            label: 'Vendas de Carros',
+                            data: salesData,
+                            borderColor: 'rgb(79, 70, 229)', // Indigo-600
+                            backgroundColor: 'rgba(79, 70, 229, 0.1)',
+                            borderWidth: 2,
+                            fill: true,
+                            tension: 0.2 // Curva suave
+                        },
+                        {
+                            label: 'Meta Ideal',
+                            data: salesGoal,
+                            borderColor: 'rgb(220, 38, 38)', // Red-600
+                            borderWidth: 2,
+                            borderDash: [5, 5], // Linha tracejada
+                            fill: false,
+                            pointRadius: 0
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Unidades Vendidas'
+                            }
+                        },
+                        x: {
+                             title: {
+                                display: true,
+                                text: 'Mês (2025)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false,
+                        }
+                    },
+                    interaction: {
+                        mode: 'nearest',
+                        axis: 'x',
+                        intersect: false
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
